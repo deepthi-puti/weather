@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ===== Animated Glass Background ===== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, #7f5af0, transparent 40%),
+        radial-gradient(circle at 80% 30%, #2cb67d, transparent 40%),
+        radial-gradient(circle at 50% 80%, #ff8906, transparent 40%),
+        linear-gradient(120deg, #16161a, #242629);
+    animation: gradientMove 12s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+@keyframes gradientMove {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(25deg); }
+}
+
+/* ===== Glass Card ===== */
+.weather-card {
+    width: 90%;
+    max-width: 420px;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* ===== Search ===== */
+.search-box {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.search-box button {
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-weight: 500;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+/* ===== Main Weather ===== */
+.main-weather {
+    text-align: center;
+}
+
+.city {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+}
+
+.temp {
+    font-size: clamp(2.2rem, 5vw, 2.8rem); /* 👈 Reduced & balanced */
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+.icon {
+    font-size: 2.5rem;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+    .search-box {
+        flex-direction: column;
+    }
+}
